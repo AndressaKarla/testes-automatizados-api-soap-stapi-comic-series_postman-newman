@@ -1,0 +1,206 @@
+{
+	"info": {
+		"_postman_id": "b26fa5b2-f48c-4877-a5bf-9a3d31dd4b49",
+		"name": "api-soap-stapi-comic-series_collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "25329779",
+		"_collection_link": "https://team-workspace-postman-777.postman.co/workspace/API-SOAP~9f48ff32-1c5f-4031-b11d-c10bd8d504a4/collection/25329779-b26fa5b2-f48c-4877-a5bf-9a3d31dd4b49?action=share&source=collection_link&creator=25329779"
+	},
+	"item": [
+		{
+			"name": "ComicSeriesSoapEndpointServiceSoapBinding",
+			"item": [
+				{
+					"name": "ComicSeriesBase",
+					"item": [
+						{
+							"name": "POST request 1 - Total elementos de séries publicadas entre os anos \"2000\" e \"2015\"",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const xml2js = require('xml2js');\r",
+											"\r",
+											"var xmlData = pm.response.text();\r",
+											"var statusCode = pm.response.code;\r",
+											"var jsonData;\r",
+											"\r",
+											"xml2js.parseString(xmlData, { explicitArray: false }, function (err, result) {\r",
+											"    jsonData = result;\r",
+											"});\r",
+											"\r",
+											"var totalElements = jsonData['soap:Envelope']['soap:Body']['ns2:ComicSeriesBaseResponse']['page'].totalElements;\r",
+											"\r",
+											"pm.test(\"1. POST request 1 - Validar status 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.response.to.have.status(\"OK\");\r",
+											"});\r",
+											"\r",
+											"if (statusCode === 200) {\r",
+											"    pm.test(\"2. POST request 1 - Total elementos de séries publicadas entre os anos \\\"2000\\\" e \\\"2015\\\" obtido: \" + totalElements, function () {\r",
+											"    });\r",
+											"}\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disabledSystemHeaders": {
+									"content-type": true
+								}
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/xml",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:com=\"http://stapi.co/api/v1/soap/comicSeries\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <com:ComicSeriesBaseRequest>\n         <com:publishedYear>\n            <from>2000</from>\n            <to>2015</to>\n         </com:publishedYear>\n      </com:ComicSeriesBaseRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+									"options": {
+										"raw": {
+											"language": "xml"
+										}
+									}
+								},
+								"url": "{{baseUri}}/api/v1/soap/comicSeries"
+							},
+							"response": []
+						},
+						{
+							"name": "POST request 2 - Ano publicação de série com título \"Star Trek: Deep Space Nine - The Maquis: Soldier of Peace\"",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const xml2js = require('xml2js');\r",
+											"\r",
+											"var xmlData = pm.response.text();\r",
+											"var statusCode = pm.response.code;\r",
+											"var jsonData;\r",
+											"\r",
+											"xml2js.parseString(xmlData, { explicitArray: false }, function (err, result) {\r",
+											"    jsonData = result;\r",
+											"});\r",
+											"\r",
+											"var publishedYearFrom = jsonData['soap:Envelope']['soap:Body']['ns2:ComicSeriesBaseResponse']['ns2:comicSeries']['ns2:publishedYearFrom'];\r",
+											"\r",
+											"pm.test(\"1. POST request 2 - Validar status 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.response.to.have.status(\"OK\");\r",
+											"});\r",
+											"\r",
+											"if (statusCode === 200) {\r",
+											"    pm.test(\"2. POST request 2 - Ano publicação de série com título \\\"Star Trek: Deep Space Nine - The Maquis: Soldier of Peace\\\" obtido: \" + publishedYearFrom, function () {\r",
+											"    });\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disabledSystemHeaders": {
+									"content-type": true
+								}
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/xml",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:com=\"http://stapi.co/api/v1/soap/comicSeries\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <com:ComicSeriesBaseRequest>\n         <com:title>Star Trek: Deep Space Nine - The Maquis: Soldier of Peace</com:title>\n      </com:ComicSeriesBaseRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+									"options": {
+										"raw": {
+											"language": "xml"
+										}
+									}
+								},
+								"url": "{{baseUri}}/api/v1/soap/comicSeries"
+							},
+							"response": []
+						},
+						{
+							"name": "POST request 3 - Número elementos e total páginas de séries com título \"Star Trek\"",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const xml2js = require('xml2js');\r",
+											"\r",
+											"var xmlData = pm.response.text();\r",
+											"var statusCode = pm.response.code;\r",
+											"var jsonData;\r",
+											"\r",
+											"xml2js.parseString(xmlData, { explicitArray: false }, function (err, result) {\r",
+											"    jsonData = result;\r",
+											"});\r",
+											"\r",
+											"var numberOfElements = jsonData['soap:Envelope']['soap:Body']['ns2:ComicSeriesBaseResponse']['page'].numberOfElements;\r",
+											"var totalPages = jsonData['soap:Envelope']['soap:Body']['ns2:ComicSeriesBaseResponse']['page'].totalPages;\r",
+											"\r",
+											"pm.test(\"1. POST request 3 - Validar status 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.response.to.have.status(\"OK\");\r",
+											"});\r",
+											"\r",
+											"if (statusCode === 200) {\r",
+											"    pm.test(\"2. POST request 3 - Número elementos obtido: \" + numberOfElements + \" - Total páginas de séries com título \\\"Star Trek\\\" obtido: \" + totalPages, function () {\r",
+											"    });\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disabledSystemHeaders": {
+									"content-type": true
+								}
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/xml",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:com=\"http://stapi.co/api/v1/soap/comicSeries\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <com:ComicSeriesBaseRequest>\n         <com:title>Star Trek</com:title>\n      </com:ComicSeriesBaseRequest>\n   </soapenv:Body>\n</soapenv:Envelope>",
+									"options": {
+										"raw": {
+											"language": "xml"
+										}
+									}
+								},
+								"url": "{{baseUri}}/api/v1/soap/comicSeries"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

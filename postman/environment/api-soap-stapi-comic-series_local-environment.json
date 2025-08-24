@@ -1,0 +1,16 @@
+{
+	"id": "52f3fc4b-5df4-4598-95cd-6f15e2d4b416",
+	"name": "api-soap-stapi-comic-series_local-environment",
+	"values": [
+		{
+			"key": "baseUri",
+			"value": "http://localhost:8686",
+			"type": "default",
+			"description": "",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-08-23T20:42:29.606Z",
+	"_postman_exported_using": "Postman/11.59.4"
+}

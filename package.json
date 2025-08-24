@@ -1,0 +1,15 @@
+{
+  "name": "testes-automatizados-api-soap-stapi-comic-series_postman-newman",
+  "version": "1.0.0",
+  "description": "Projeto de Testes Funcionais Automatizados de API SOAP na STAPI (Star Trek API) Comic Series, em Postman e Newman",
+  "main": "./reports/postman-api-soap-stapi-comic-series-report-htmlextra-newman.html",
+  "scripts": {
+    "newman-report": "newman run ./postman/collection/api-soap-stapi-comic-series_collection.json -e ./postman/environment/api-soap-stapi-comic-series_local-environment.json --delay-request 2 --reporters cli,htmlextra --reporter-htmlextra-export ./reports/postman-api-soap-stapi-comic-series-report-htmlextra-newman.html"
+  },
+  "author": "Andressa Karla",
+  "license": "ISC",
+  "devDependencies": {
+    "newman": "6.2.1",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
